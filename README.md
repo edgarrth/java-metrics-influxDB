@@ -251,9 +251,6 @@ La carpeta `datasets/` contiene un dataset de pagos de prueba en JSON Lines y un
 datasets/payment-authorizations.jsonl
 datasets/load-payment-dataset.py
 ```
-
-El dataset no duplica la carga inicial de Flyway. Su objetivo es generar pagos de negocio y eventos en InfluxDB usando la API pública del microservicio.
-
 Ejecutar carga:
 
 ```bash
@@ -285,41 +282,4 @@ mvn test
 | `PaymentApplicationServiceTest.shouldAuthorizeAndRecordMetric` | Orquestación de autorización y registro de métrica. | Valida el caso de uso sin infraestructura real. |
 | `PaymentApplicationServiceTest.shouldCaptureAuthorizedPayment` | Captura de pago autorizado y métrica de captura. | Valida integración de puertos con fakes. |
 
-# Flujo recomendado para probar de punta a punta
 
-```bash
-cd infraestructura
-docker compose --env-file .env up -d
-cd ..
-
-mvn clean verify
-mvn spring-boot:run
-```
-
-En otra terminal:
-
-```bash
-curl http://localhost:8080/v1/merchants
-python3 datasets/load-payment-dataset.py http://localhost:8080
-curl 'http://localhost:8080/v1/payments/metrics/summary?merchantId=mrc_axiz_testing&window=1h'
-```
-
-# Consideraciones productivas aplicadas
-
-- Paquete base `pe.axiz`, representando `axiz.pe`.
-- Arquitectura hexagonal con dominio sin dependencias de Spring.
-- Separación entre comandos de aplicación, dominio, puertos y adaptadores.
-- Migraciones versionadas con Flyway.
-- Validación de requests con Jakarta Validation.
-- Manejo de errores con `ProblemDetail`.
-- Constraints de base de datos para consistencia.
-- Idempotencia parcial por `merchantId + externalReference`.
-- Métricas time-series separadas de persistencia transaccional.
-- Infraestructura mínima, sin broker ni componentes innecesarios.
-
-# Limpieza
-
-```bash
-cd infraestructura
-docker compose down -v
-```
