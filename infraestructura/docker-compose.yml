@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: axiz-payment-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-payment_processing}
+      POSTGRES_USER: ${POSTGRES_USER:-payment_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-payment_app_secret}
+    ports:
+      - "5432:5432"
+    volumes:
+      - axiz_payment_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-payment_app} -d ${POSTGRES_DB:-payment_processing}"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  influxdb:
+    image: influxdb:2.7-alpine
+    container_name: axiz-payment-influxdb
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_USERNAME:-admin}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_PASSWORD:-axiz-influx-secret}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG:-axiz}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET:-payment-processing}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN:-axiz-dev-token}
+    ports:
+      - "8086:8086"
+    volumes:
+      - axiz_payment_influxdb_data:/var/lib/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping", "--host", "http://localhost:8086"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+volumes:
+  axiz_payment_postgres_data:
+  axiz_payment_influxdb_data:

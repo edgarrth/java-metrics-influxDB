@@ -1,0 +1,17 @@
+{
+  "paymentId": "3f6e8af7-30f1-4cf6-b9f9-57051c652f58",
+  "merchantId": "mrc_axiz_testing",
+  "externalReference": "order-rest-client-001",
+  "customerId": "cus-rest-client-001",
+  "amount": 149.90,
+  "currency": "PEN",
+  "method": "CARD",
+  "status": "AUTHORIZED",
+  "processor": "AXIZ_SIMULATED_ACQUIRER",
+  "processorCode": "00",
+  "authorizationCode": "AXZ123456",
+  "riskScore": 34,
+  "authorizedAt": "2026-07-06T10:00:00Z",
+  "createdAt": "2026-07-06T10:00:00Z",
+  "updatedAt": "2026-07-06T10:00:00Z"
+}

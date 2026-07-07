@@ -1,0 +1,6 @@
+{"merchantId":"mrc_axiz_testing","externalReference":"dataset-order-001","customerId":"cus-001","amount":49.90,"currency":"PEN","method":"CARD","country":"PE","captureIfAuthorized":true}
+{"merchantId":"mrc_axiz_testing","externalReference":"dataset-order-002","customerId":"cus-002","amount":125.50,"currency":"PEN","method":"WALLET","country":"PE","captureIfAuthorized":true}
+{"merchantId":"mrc_axiz_market","externalReference":"dataset-order-003","customerId":"cus-003","amount":999.90,"currency":"PEN","method":"CARD","country":"PE","captureIfAuthorized":false}
+{"merchantId":"mrc_axiz_market","externalReference":"dataset-order-004","customerId":"cus-004","amount":2890.00,"currency":"PEN","method":"CARD","country":"PE","captureIfAuthorized":true}
+{"merchantId":"mrc_axiz_payroll","externalReference":"dataset-order-005","customerId":"cus-005","amount":350.00,"currency":"PEN","method":"BANK_TRANSFER","country":"PE","captureIfAuthorized":true}
+{"merchantId":"mrc_axiz_testing","externalReference":"dataset-order-006","customerId":"cus-006","amount":75.10,"currency":"PEN","method":"CARD","country":"CL","captureIfAuthorized":false}
