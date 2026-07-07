@@ -1,33 +1,24 @@
   # Axiz Payment Processing PoC
 
-PoC profesional de un microservicio REST para **payment processing** en una fintech, implementado con **Java 25**, **Spring Boot 4**, **arquitectura hexagonal**, **DDD**, **PostgreSQL**, **Flyway** e **InfluxDB**.
+PoC de un microservicio REST para **payment processing**, implementado con **Java 25**, **Spring Boot 4** y **InfluxDB**.
 
-La PoC modela un flujo mínimo de pagos: consultar comercios, autorizar pagos, capturar pagos aprobados y consultar métricas operativas de procesamiento almacenadas en InfluxDB.
+La PoC modela un flujo mínimo de pagos: consultar comercios, autorizar pagos, capturar pagos aprobados y consultar métricas operativas de 
+procesamiento almacenadas en InfluxDB.
 
 # Funcionalidad
 
-El servicio simula el procesamiento de pagos de una fintech. La operación principal es la autorización de un pago contra un procesador/acquirer simulado. Cada autorización se persiste en PostgreSQL y además genera una medición time-series en InfluxDB para análisis operativo.
+El servicio simula el procesamiento de pagos de una. La operación principal es la autorización de un pago contra un procesador/acquirer simulado. 
+Cada autorización se persiste en PostgreSQL y además genera una medición time-series en InfluxDB para análisis operativo.
 
-InfluxDB se usa para un caso donde sí aplica en payment processing: **observabilidad y analítica temporal de eventos de pago**, por ejemplo cantidad de autorizaciones, aprobaciones, rechazos, capturas, monto autorizado y latencia promedio por comercio en ventanas de tiempo.
+InfluxDB se usa para un caso donde sí aplica en payment processing: **observabilidad y analítica temporal de eventos de pago**, 
+por ejemplo cantidad de autorizaciones, aprobaciones, rechazos, capturas, monto autorizado y latencia promedio por comercio en ventanas de tiempo.
 
-El alcance de negocio de la PoC es intencionalmente acotado:
+El alcance:
 
 - Consultar comercios activos precargados.
 - Autorizar pagos con reglas determinísticas de riesgo, límite y método de pago.
 - Capturar pagos previamente autorizados.
 - Consultar métricas time-series agregadas desde InfluxDB.
-
-# Decisiones técnicas
-
-| Decisión | Selección | Sustento |
-|---|---:|---|
-| Lenguaje | Java 25 | Versión solicitada para validar una base moderna sobre JVM. |
-| Framework | Spring Boot 4.1.0 | Spring Boot 4.1.0 declara compatibilidad hasta Java 26, por lo que Java 25 es válido. |
-| REST | Spring MVC con `spring-boot-starter-webmvc` | En Spring Boot 4 los starters son más modulares y MVC usa starter específico. |
-| Persistencia transaccional | PostgreSQL + JDBC | Suficiente para la PoC y evita complejidad innecesaria de ORM. |
-| Migraciones y seed relacional | Flyway | Única fuente para schema y datos base; no se duplican scripts de carga SQL. |
-| Time-series | InfluxDB 2.x + Java client | Se usa para métricas temporales de pagos: latencia, aprobaciones, rechazos y montos. |
-| Broker | No incluido | No es necesario para probar el concepto solicitado; agregar Kafka/RabbitMQ sería sobre-ingeniería. |
 
 # Estructura del proyecto
 
