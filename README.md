@@ -134,7 +134,7 @@ infrastructure/
 
 # Infraestructura mínima
 
-La carpeta `infraestructura/` levanta solo lo necesario para probar la PoC:
+La carpeta `infraestructura/` componentes de infra para la PoC:
 
 - `postgres`: persistencia transaccional de comercios y pagos.
 - `influxdb`: almacenamiento time-series de eventos y métricas de pagos.
@@ -148,14 +148,6 @@ Desde la raíz del proyecto:
 ```bash
 cd infraestructura
 docker compose --env-file .env up -d
-docker compose ps
-```
-
-Validar servicios:
-
-```bash
-docker compose logs postgres --tail=30
-docker compose logs influxdb --tail=30
 ```
 
 Variables principales usadas por el servicio:
@@ -179,8 +171,6 @@ La carga inicial relacional se maneja únicamente con Flyway:
 | `V1__create_payment_processing_schema.sql` | Crea tablas `merchants` y `payments`, índices y constraints. |
 | `V2__seed_merchants.sql` | Precarga comercios de prueba. |
 
-No hay scripts SQL duplicados en `infraestructura/` ni en `datasets/`. Esto evita doble fuente de verdad.
-
 # Ejecutar el proyecto
 
 Requisitos locales:
@@ -201,33 +191,19 @@ Ejecutar el microservicio:
 mvn spring-boot:run
 ```
 
-También puedes ejecutar el jar:
-
-```bash
-mvn clean package
-java -jar target/payment-processing-poc-0.1.0-SNAPSHOT.jar
-```
-
-Healthcheck:
-
-```bash
-curl http://localhost:8080/actuator/health
-```
-
 # Endpoints en orden de ejecución
 
 | Orden | Método | Endpoint | Descripción funcional | Descripción técnica |
-|---:|---|---|---|---|
-| 1 | `GET` | `/actuator/health` | Valida que el servicio esté arriba. | Endpoint Actuator para health/liveness/readiness. |
-| 2 | `GET` | `/v1/merchants` | Lista comercios activos precargados. | Consulta `merchants` vía `MerchantRepository`. |
-| 3 | `POST` | `/v1/payments/authorizations` | Autoriza un pago para un comercio. | Valida request, ejecuta `PaymentApplicationService.authorize`, persiste en PostgreSQL y escribe evento `AUTHORIZATION` en InfluxDB. |
-| 4 | `GET` | `/v1/payments/{paymentId}` | Consulta el estado de un pago. | Rehidrata el aggregate `Payment` desde PostgreSQL. |
-| 5 | `POST` | `/v1/payments/{paymentId}/capture` | Captura un pago autorizado. | Aplica regla DDD `Payment.capture`, actualiza PostgreSQL y escribe evento `CAPTURE` en InfluxDB. |
-| 6 | `GET` | `/v1/payments/metrics/summary?merchantId={merchantId}&window=1h` | Consulta métricas operativas por comercio. | Ejecuta consulta Flux sobre InfluxDB y calcula agregados. |
+|------:|---|---|---|---|
+|     1 | `GET` | `/v1/merchants` | Lista comercios activos precargados. | Consulta `merchants` vía `MerchantRepository`. |
+|     2 | `POST` | `/v1/payments/authorizations` | Autoriza un pago para un comercio. | Valida request, ejecuta `PaymentApplicationService.authorize`, persiste en PostgreSQL y escribe evento `AUTHORIZATION` en InfluxDB. |
+|     3 | `GET` | `/v1/payments/{paymentId}` | Consulta el estado de un pago. | Rehidrata el aggregate `Payment` desde PostgreSQL. |
+|     4 | `POST` | `/v1/payments/{paymentId}/capture` | Captura un pago autorizado. | Aplica regla DDD `Payment.capture`, actualiza PostgreSQL y escribe evento `CAPTURE` en InfluxDB. |
+|     5 | `GET` | `/v1/payments/metrics/summary?merchantId={merchantId}&window=1h` | Consulta métricas operativas por comercio. | Ejecuta consulta Flux sobre InfluxDB y calcula agregados. |
 
 # Request/response
 
-Los requests listos para IntelliJ HTTP Client están en:
+Los request se encuentran en:
 
 ```text
 infraestructura/http/payment-processing.http
