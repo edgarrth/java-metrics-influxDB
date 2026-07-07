@@ -1,4 +1,4 @@
-  # Axiz Payment Processing PoC
+  # Metricas en InfluxDB
 
 PoC de un microservicio REST para **payment processing**, implementado con **Java 25**, **Spring Boot 4** y **InfluxDB**.
 
